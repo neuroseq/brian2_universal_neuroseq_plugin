@@ -57,7 +57,7 @@ def test_a_run_stores_its_input_and_the_lane_shows_it(
     lane = gui.delivered_input_widget
     assert lane.input is stored
     assert lane.group == group.name
-    assert "'stimulus'" in lane.label.text() and "1 run(s)" in lane.label.text()
+    assert "'stimulus'" in lane.description and "1 run(s)" in lane.description
     # The design's first 50 ms, in the network's units (1 a.u. = 1 here).
     np.testing.assert_allclose(
         stored.dense()[:, :10], gui.project.stim_arrays["stimulus"].values[:50]
