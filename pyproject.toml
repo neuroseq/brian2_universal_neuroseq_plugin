@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "brian2-universal-neuroseq-plugin"
+version = "0.1.0"
+description = "Brian2 substrate, model editor and simulator examples for NeuroSeq"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = ["neuroseq", "brian2"]
+
+[project.entry-points."neuroseq.substrates"]
+brian2 = "brian2_universal_neuroseq_plugin.adapter:ADAPTER"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/brian2_universal_neuroseq_plugin"]
+
+[tool.pytest.ini_options]
+testpaths = ["plugin_tests"]
+pythonpath = ["src", "../../../../..", "../../../../../src"]
+addopts = "-n auto --maxprocesses=8"
+markers = ["screenshot"]
+timeout = 60
+timeout_method = "thread"
+
+[tool.ruff.lint]
+select = ["E", "F", "UP", "B", "SIM", "I", "NPY201"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+force-single-line = true
+
+[tool.ruff.lint.per-file-ignores]
+# This legacy example exposes Brian2 symbols and equation parameters through
+# the caller's namespace, including locals used only from equation strings.
+"brian2_external.py" = ["F403", "F405", "F841"]
